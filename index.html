@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>План харчування</title>
+  <meta name="theme-color" content="#111111">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">MealPlan</div>
+    <div class="topbar__actions">
+      <button id="btnExportPNG" class="btn btn--primary">Експорт PNG</button>
+      <button id="btnExportPDF" class="btn">Експорт PDF</button>
+      <button id="btnClear" class="btn btn--ghost">Очистити</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>План харчування</h2>
+
+      <details class="settings">
+        <summary>Налаштування назв прийомів їжі</summary>
+        <div class="settings__grid">
+          <label>Кнопка 1
+            <input id="mealName0" type="text" placeholder="Сніданок">
+          </label>
+          <label>Кнопка 2
+            <input id="mealName1" type="text" placeholder="Обід">
+          </label>
+          <label>Кнопка 3
+            <input id="mealName2" type="text" placeholder="Перекус">
+          </label>
+          <label>Кнопка 4
+            <input id="mealName3" type="text" placeholder="Вечеря">
+          </label>
+        </div>
+        <div class="settings__row">
+          <button id="btnSaveMealNames" class="btn">Зберегти назви</button>
+          <button id="btnResetMealNames" class="btn">Скинути</button>
+        </div>
+        <p class="hint">Ці назви підуть і в шапку таблиці при експорті.</p>
+      </details>
+
+      <div class="grid">
+        <label>Імʼя
+          <input id="titleName" type="text" placeholder="Аліна">
+        </label>
+        <label>Ккал / БЖВ
+          <input id="kcalLine" type="text" placeholder="K-1527, Б/Ж/У-110/50/159">
+        </label>
+        <label>Дата
+          <input id="planDate" type="date">
+        </label>
+        <label>Мета
+          <input id="goal" type="text" placeholder="Дефіцит">
+        </label>
+        <label>Вода
+          <input id="water" type="text" placeholder="2 - 2,5 л/добу">
+        </label>
+        <label>Примітка
+          <input id="note" type="text" placeholder="Усі каші...">
+        </label>
+      </div>
+
+      <h3 class="section-title">Прийоми їжі</h3>
+      <div id="mealTabs" class="meal-tabs" role="tablist" aria-label="Прийоми їжі">
+        <button class="meal-tabs__btn is-active" data-meal="m0" type="button">Сніданок</button>
+        <button class="meal-tabs__btn" data-meal="m1" type="button">Обід</button>
+        <button class="meal-tabs__btn" data-meal="m2" type="button">Перекус</button>
+        <button class="meal-tabs__btn" data-meal="m3" type="button">Вечеря</button>
+      </div>
+
+      <div class="meal-panels">
+        <div class="meal-panel is-active" data-meal-panel="m0">
+          <textarea id="m0" rows="12" placeholder="Кожен пункт з нового рядка"></textarea>
+        </div>
+        <div class="meal-panel" data-meal-panel="m1">
+          <textarea id="m1" rows="12" placeholder="Кожен пункт з нового рядка"></textarea>
+        </div>
+        <div class="meal-panel" data-meal-panel="m2">
+          <textarea id="m2" rows="12" placeholder="Кожен пункт з нового рядка"></textarea>
+        </div>
+        <div class="meal-panel" data-meal-panel="m3">
+          <textarea id="m3" rows="12" placeholder="Кожен пункт з нового рядка"></textarea>
+        </div>
+      </div>
+
+      <p class="hint">
+        Якщо iOS Safari не дає “завантажити” файл, після експорту відкриється нова вкладка:
+        <b>для PNG</b> — картинка (затисни → “Зберегти зображення”), <b>для PDF</b> — перегляд (Поділитися → Зберегти у Файли).
+      </p>
+    </section>
+
+    <!-- Offscreen render target -->
+    <section class="render-area" aria-hidden="true">
+      <div id="sheet" class="sheet"></div>
+    </section>
+  </main>
+
+  <script src="vendor/html2canvas.min.js"></script>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
